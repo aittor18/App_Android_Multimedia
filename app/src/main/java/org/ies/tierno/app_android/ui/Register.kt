@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.paddingFrom
 import androidx.compose.foundation.layout.paddingFromBaseline
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -153,20 +154,21 @@ class Register : ComponentActivity() {
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+
                 Text(
-                    text = "¿No tienes cuenta?"
+                    text = "¿Ya tienes cuenta?"
                 )
+
                 TextButton(
                     onClick = {},
                     contentPadding = PaddingValues(5.dp)
                 ) {
                     Text(
-                        text = "Regístrate",
+                        text = "Inicia sesión",
                         textAlign = TextAlign.Start,
                         color = Color(0xFF1B72C8)
                     )
                 }
-
 
             }
         }
@@ -299,7 +301,7 @@ class Register : ComponentActivity() {
             onValueChange = { passwordRepeat = it },
             label = { Text("Confirma tu contraseña") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 15.dp),
             // Si passwordVisible está en true se verán los caracteres, si no, puntos.
             visualTransformation = if (passwordVisibleRepeat) VisualTransformation.None else PasswordVisualTransformation(),
             colors = OutlinedTextFieldDefaults.colors(
