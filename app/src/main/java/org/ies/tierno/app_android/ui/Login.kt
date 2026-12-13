@@ -1,16 +1,11 @@
 package org.ies.tierno.app_android.ui
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Password
-import androidx.compose.material.icons.filled.RemoveRedEye
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -39,30 +33,18 @@ import androidx.compose.ui.unit.dp
 import org.ies.tierno.app_android.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 
 
-class Login : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-
-        }
-    }
-
     @Preview
     @Composable
-    fun login() {
+    fun Login() {
         Column(
             modifier = Modifier.fillMaxSize().background(Color.White).padding(25.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -108,7 +90,7 @@ class Login : ComponentActivity() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center
             ) {
-                campoCorreo()
+                CampoCorreo()
             }
 
 
@@ -116,7 +98,7 @@ class Login : ComponentActivity() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center
             ) {
-                campoContraseña()
+                CampoContrasena()
             }
 
             Row(
@@ -178,7 +160,7 @@ class Login : ComponentActivity() {
 
 //    @Preview
     @Composable
-    fun campoContraseña() {
+    fun CampoContrasena() {
         // Aquí se guardará la contraseña que escriba el usuario
         var password by remember { mutableStateOf("") }
         // Aquí defino si será visible o no con boolean
@@ -229,7 +211,7 @@ class Login : ComponentActivity() {
 
 //    @Preview
     @Composable
-    fun campoCorreo() {
+    fun CampoCorreo() {
         // Esta variable va a almacenar lo que el usuario escriba dentro del campo de texto
         var correo by remember {mutableStateOf("")}
 
@@ -258,4 +240,3 @@ class Login : ComponentActivity() {
             }
         )
     }
-}
